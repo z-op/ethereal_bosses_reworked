@@ -44,7 +44,7 @@ mobs:register_mob("ethereal_bosses:frostyqueen", {
 	arrow = "ethereal_bosses:snowflake",
 	pathfinding = true,
 	reach = 5,
-	damage = 20,
+	damage = 7.5, -- 20
 	hp_min = 1500,
 	hp_max = 1500,
 	armor = 80,
@@ -99,12 +99,13 @@ mobs:register_mob("ethereal_bosses:frostyqueen", {
 		die_start = 160,
 		die_end = 200,	
 	},
-	
+	--[[
 	after_activate = function(self, staticdata, def, dtime)	  
 	  if core.get_modpath("mcl_armor") then
 	   self.damage = 2
          end
 	end,
+	]]
 	
 	do_custom = function(self, dtime)
 	 if not ethereal_bosses.frosty_queen_particles then return end
@@ -164,6 +165,7 @@ mobs:register_arrow("ethereal_bosses:snowflake", {
 	glow = 2,
 	expire = 0.25,
 	
+	--[[
 	on_activate = function(self, staticdata, dtime_s)
 	   self.object:set_armor_groups({immortal = 1, fleshy = 100})	
 	        	   
@@ -174,15 +176,17 @@ mobs:register_arrow("ethereal_bosses:snowflake", {
            end
           
 	end,
+	]]
 	
 	--[[
 	hit_player = function(self, player)
 		player:punch(self.object, 1.0, {
 			full_punch_interval = 0.5,
-			damage_groups = {fleshy = self.damage},
+			damage_groups = {fleshy = 4},
 		}, nil)
 	end,
 	]]
+	
 	
 	hit_node = function(self, pos, node)
 	 frosty_queem_part (pos)

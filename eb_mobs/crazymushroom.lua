@@ -19,7 +19,7 @@ mobs:register_mob("ethereal_bosses:crazymushroom", {
 	arrow = "ethereal_bosses:mushroom_shot",
 	pathfinding = true,
 	reach = 8,
-	damage = 20,
+	damage = 7, -- 20
 	hp_min = 1100,
 	hp_max = 1100,
 	armor = 80,
@@ -70,11 +70,13 @@ mobs:register_mob("ethereal_bosses:crazymushroom", {
 		shoot_end = 120,
 	},
 	
+	--[[
 	after_activate = function(self, staticdata, def, dtime)
 	  if core.get_modpath("mcl_armor") then
 	   self.damage = 3
          end
-	end,	
+	end,
+	]]
 })
 
 mobs:register_arrow("ethereal_bosses:mushroom_shot", {
@@ -84,6 +86,7 @@ mobs:register_arrow("ethereal_bosses:mushroom_shot", {
 	velocity = 55,
 	textures = {"ethereal_mushroom_block.png","ethereal_mushroom_block.png","ethereal_mushroom_block.png","ethereal_mushroom_block.png","ethereal_mushroom_block.png","ethereal_mushroom_block.png",},
 	
+	--[[
 	on_activate = function(self, staticdata, dtime_s)
 	   self.object:set_armor_groups({immortal = 1, fleshy = 100})	
 	        	   
@@ -94,11 +97,12 @@ mobs:register_arrow("ethereal_bosses:mushroom_shot", {
         end
           
 	end,
+	]]
 	
 	hit_player = function(self, player)
 		player:punch(self.object, 1.0, {
 			full_punch_interval = 0.5,
-			damage_groups = {fleshy = self.damage},
+			damage_groups = {fleshy = 4},
 		}, nil)
 	end,
 	
