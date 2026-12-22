@@ -3,52 +3,56 @@
 mobs:spawn({
 	name = "ethereal_bosses:pixies_red",
 	nodes = "air",
-	--neighbors = {"ethereal:illumishroom"},
+	neighbors = {"group:flower"},
 	max_light = 7,
-	chance = 8000,
+	chance = 4000,
+	interval = 60,
 	min_height = 0,
-	max_height = 200,
-	active_object_count = 5,
+	max_height = 40,
+	active_object_count = 4,
 })
 
 
 mobs:spawn({
 	name = "ethereal_bosses:pixies_green",
 	nodes = "air",
-	--neighbors = {"ethereal:illumishroom2"},
+	neighbors = {"group:flower"},
 	max_light = 7,
-	chance = 8000,
+	chance = 4000,
+	interval = 60,
 	min_height = 0,
-	max_height = 200,
-	active_object_count = 5,
+	max_height = 40,
+	active_object_count = 4,
 })
 
 
 mobs:spawn({
 	name = "ethereal_bosses:pixies_blue",
 	nodes = "air",
-	--neighbors = {"ethereal:illumishroom3"},
+	neighbors = {"group:flower"},
 	max_light = 7,
-	chance = 8000,
+	interval = 60,
+	chance = 4000,
 	min_height = 0,
-	max_height = 200,
-	active_object_count = 5,
+	max_height = 40,
+	active_object_count = 4,
 })
 
 
 
+--[[
 mobs:spawn({
 	name = "ethereal_bosses:elder",
 	nodes = "group:soil",
 	--neighbors = {"ethereal:illumishroom3"},
 	max_light = 7,
-	chance = 4000,
+	interval = 60,
+	chance = 320000,
 	min_height = 0,
 	max_height = 200,
 	active_object_count = 1,
 })
-
-
+--]]
 
 -- SPAWNS DEF : ========================================
 
@@ -57,40 +61,59 @@ if core.get_modpath("ethereal") then
 mobs:spawn({
 	name = "ethereal_bosses:crazymushroom",
 	nodes = {"ethereal:mushroom_dirt", "ethereal:mushroom"},
-	max_light = 7,
+	max_light = 14,
 	interval = 60,
-	chance = 300000,
+	chance = 10000,
 	max_height = 200,
 	min_height = 0,
+	active_object_count = 1,
 })
 
 
 mobs:spawn({
 	name = "ethereal_bosses:heated",
-	nodes = {"ethereal:fiery_dirt"},
-	max_light = 7,
-	interval = 60,
-	chance = 300000,
+	nodes = {"ethereal:fiery_dirt", "default:dry_dirt_with_dry_grass"},
+	max_light = 10,
+	interval = 90,
+	chance = 10000,
 	max_height = 200,
 	min_height = 0,
+	active_object_count = 1,
 })
 
 
 mobs:spawn({
 	name = {"ethereal_bosses:frostyqueen"},
-	nodes = {"ethereal:crystal", "ethereal:frost_leaves"},
-	max_light = 7,
+	nodes = {"ethereal:crystal", "ethereal:frost_leaves", "default:snow"},
+	max_light = 14,
 	interval = 60,
-	chance = 300000,
+	chance = 10000,
 	max_height = 200,
+	min_height = 0,
+	active_object_count = 1,
 })
+
+
+mobs:spawn({
+	name = {"ethereal_bosses:icemonster"},
+	nodes = {"ethereal:crystal", "ethereal:frost_leaves", "default:snow"},
+	max_light = 14,
+	interval = 60,
+	chance = 5000,
+	max_height = 200,
+	min_height = 0,
+	active_object_count = 1,
+})
+
+
 
 -- DEPTHS EYE
 mobs:spawn({
 	name = "ethereal_bosses:depthseye",
 	nodes = {"air"},
 	max_light = 7,
-	chance = 80000,
+	interval = 60,
+	chance = 5000,
 	active_object_count = 1,
 	max_height = -100,
 })
@@ -100,29 +123,48 @@ mobs:spawn({
 -- FUNGS
 mobs:spawn({
 	name = "ethereal_bosses:fungs",
-	nodes = {"ethereal:mushroom_dirt", "ethereal:mushroom"},
+	nodes = {"ethereal:mushroom_dirt", "ethereal:mushroom", "group:mushroom"},
 	min_light = 8,
 	max_light = 14,
 	interval = 60,
-	chance = 20000,
+	chance = 1000,
 	min_height = 0,
 	max_height = 200,
+	active_object_count = 4,
 	
 })
 
 
+
+minetest.register_abm({
+	label = "Gumba",
+	nodenames = { "flowers:mushroom_brown" },
+	interval = 5,
+	chance = 10,
+	action = function(pos)
+	minetest.remove_node(pos)
+	mobs:add_mob(pos, {
+		name = "ethereal_bosses:fungs",
+		child = true,
+		--nametag = "Gumba",
+		ignore_count = false -- ignores mob count per map area
+	})
+	end,
+})
 
 
 
 --- NATURE 
 mobs:spawn({
 	name = "ethereal_bosses:nature_guardian",
-	nodes = "ethereal:prairie_dirt",
+	nodes = "group:wood",
 	min_light = 8,
-	--max_light = 14,
-	chance = 15000,
+	max_light = 14,
+	chance = 5000,
+	interval = 60,
 	min_height = 0,
 	max_height = 200,
+	active_object_count = 1,
 })
 
 

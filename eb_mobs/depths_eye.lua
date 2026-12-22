@@ -38,7 +38,7 @@ mobs:register_mob("ethereal_bosses:depthseye", {
 	view_range = 15,
 	drops = {
 		
-		{name = "ethereal_bosses:deye", chance = 2, min = 1, max = 1},
+		{name = "ethereal_bosses:sword_obsidian", chance = 20, min = 0, max = 1},
 		
 	},
 	water_damage = 0,

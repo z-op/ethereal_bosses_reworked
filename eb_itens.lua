@@ -1,14 +1,14 @@
 local S = core.get_translator("ethereal_bosses")
 
 -- DEATHUS EYE : 
-
+--[[
 core.register_craftitem("ethereal_bosses:deye", {
     description = S("Eye"),
     inventory_image = "deye.png",
  	
  
 })
-
+--]]
 
 --- NECTAR
 

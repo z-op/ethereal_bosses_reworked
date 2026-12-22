@@ -47,8 +47,8 @@ mobs:register_mob("ethereal_bosses:frostyqueen", {
 		
 	},
 
---	fly = true,
---	fly_in = "air",
+	fly = true,
+	fly_in = "air",
 	walk_velocity = 0,
 	run_velocity = 0,
 	jump_height = 1,

@@ -39,7 +39,7 @@ mobs:register_mob("ethereal_bosses:nature_guardian", {
 	view_range = 25,
 
 	drops = {
-		{name = "natureguardian:natureroots", chance = 2, min = 1, max = 1},
+		{name = "ethereal_bosses:natureroots", chance = 2, min = 1, max = 1},
 		--{name = "", chance = 5, min = 1, max = 1},
 --		{name = "", chance = 3, min = 1, max = 1},
 	},

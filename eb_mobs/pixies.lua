@@ -33,7 +33,6 @@ mobs:register_mob("ethereal_bosses:pixies_blue", {
 
 	fly = true , 
 	fly_in = "air",
-	pathfinding = 1,
 	walk_velocity = 2,
 	run_velocity = 4,
 	jump_height = 3,
@@ -49,8 +48,7 @@ mobs:register_mob("ethereal_bosses:pixies_blue", {
 
 	water_damage = 1,
 	lava_damage = 2,
-	light_damage = 0,
-	glow =8,
+	glow =12,
 	owner = "", --
 	order = "follow",
 
@@ -72,8 +70,14 @@ mobs:register_mob("ethereal_bosses:pixies_blue", {
 	
 		
 	},
-	
-	
+
+	do_custom = function(self)
+		local pos = self.object:get_pos()
+		if pos.y > 32 then
+			self.air_damage = 160
+		end
+	end,
+
 	on_rightclick = function(self, clicker)
 
 		if mobs:feed_tame(self, clicker, 8, true, true) then return end
@@ -149,7 +153,7 @@ mobs:register_mob("ethereal_bosses:pixies_red", {
 	stepheight = 1.1,
 	floats = 0,
 	view_range = 35,
-	glow =8,
+	glow =12,
 	owner = "", --
 	order = "follow",
 
@@ -160,7 +164,6 @@ mobs:register_mob("ethereal_bosses:pixies_red", {
 	},
 	water_damage = 1,
 	lava_damage = 2,
-	light_damage = 0,
 	
 	animation = {
 		speed_normal = 30,
@@ -180,7 +183,13 @@ mobs:register_mob("ethereal_bosses:pixies_red", {
 		
 		
 	},
-	
+
+	do_custom = function(self)
+	local pos = self.object:get_pos()
+		if pos.y > 32 then
+			self.air_damage = 160
+		end
+	end,
 	
 	on_rightclick = function(self, clicker)
 
@@ -255,7 +264,7 @@ mobs:register_mob("ethereal_bosses:pixies_green", {
 	stepheight = 1.1,
 	floats = 0,
 	view_range = 35,
-	glow =8,
+	glow =12,
 	owner = "", --
 	order = "follow",
 
@@ -267,7 +276,6 @@ mobs:register_mob("ethereal_bosses:pixies_green", {
 
 	water_damage = 1,
 	lava_damage = 2,
-	light_damage = 0,
 
 	animation = {
 		speed_normal = 30,
@@ -287,6 +295,13 @@ mobs:register_mob("ethereal_bosses:pixies_green", {
 	
 		 "ethereal_bosses:nectar",  		
 	},
+
+	do_custom = function(self)
+		local pos = self.object:get_pos()
+		if pos.y > 32 then
+			self.air_damage = 160
+		end
+	end,
 	
 	
 	on_rightclick = function(self, clicker)

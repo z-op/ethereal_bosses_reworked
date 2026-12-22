@@ -44,7 +44,7 @@ mobs:register_mob("ethereal_bosses:crazymushroom", {
 	floats = 0,
 	view_range = 35,
 	drops = {
-		-- {name = "ethereal_bosses:glove_glove", chance = 1, min = 1, max = 1},
+		{name = "ethereal_bosses:glove_glove", chance = 4, min = 1, max = 1},
 		{name = "ethereal_bosses:crazymushrrom_trophy", chance = 1, min = 1, max = 1},
 	},
 	water_damage = 0,

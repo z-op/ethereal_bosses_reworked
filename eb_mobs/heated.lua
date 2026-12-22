@@ -44,8 +44,8 @@ mobs:register_mob("ethereal_bosses:heated", {
 	floats = 0,
 	view_range = 35,
 	drops = {
-		{name = "ethereal_bosses:flaming_sword", chance = 1, min = 1, max = 1},
-		{name = "ebitems:heated_trophy", chance = 1, min = 1, max = 1},
+		{name = "ethereal_bosses:flaming_sword", chance = 2, min = 1, max = 1},
+		{name = "ethereal_bosses:heated_trophy", chance = 2, min = 1, max = 1},
 	},
 	water_damage = 1,
 	lava_damage = 0,

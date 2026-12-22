@@ -13,7 +13,7 @@ dofile(path.."/eb_mobs/icemonster.lua")
 dofile(path.."/eb_mobs/nature_guardian.lua")
 dofile(path.."/eb_mobs/pixies.lua")
 
-dofile(path.."/eb_mobs/elder.lua")
+--dofile(path.."/eb_mobs/elder.lua")
 
 
 -- ITENS; ===========================================
@@ -25,7 +25,7 @@ dofile(path .. "/eb_recipes.lua")
 dofile(path .. "/eb_tools.lua")
 
 -- NODES : ===========================================
--- dofile(path .. "/eb_nodes.lua")
+dofile(path .. "/eb_nodes.lua")
 -- SPAWN : ===========================================
---dofile(path .. "/eb_spawn.lua")
+dofile(path .. "/eb_spawn.lua")
 

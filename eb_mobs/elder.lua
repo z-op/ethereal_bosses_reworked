@@ -37,6 +37,10 @@ mobs:register_mob("ethereal_bosses:elder", {
     nametag = "Elder" ,
     hp_max = 999,
     hp_min = 999,
+	armor = 100,
+	damage = 90,
+	passive = false,
+	attack_type = "dogfight",
     walk_velocity = 0,
     run_velocity = 0,
     jump = false,
@@ -47,6 +51,11 @@ mobs:register_mob("ethereal_bosses:elder", {
     textures = {"elder.png"},
     --visual_size = {x=10, y=10},
     makes_footstep_sound = true,
+		sounds = {
+		war_cry = "elder_warcry",
+		death = "falling_bones",
+		attack = "punch_boxing"
+	},
    -- sounds = { },
     
     

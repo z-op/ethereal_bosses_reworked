@@ -132,7 +132,7 @@ core.register_tool("ethereal_bosses:sword_obsidian", {
 				maxlevel = 3
 			},
 		},
-		damage_groups = {fleshy = 9},
+		damage_groups = {fleshy = 12},
 	},
 	
 	sound = {
@@ -176,11 +176,60 @@ core.register_tool("ethereal_bosses:flaming_sword", {
 	},
 	
 	groups = {sword = 1},
-	
-	  
-
-	
 
 })
 
+-- Toolranks support
+if minetest.get_modpath("toolranks") then
+toolranks.add_tool("ethereal_bosses:pick_mushroom")
+toolranks.add_tool("ethereal_bosses:shovel_mushroom")
+toolranks.add_tool("ethereal_bosses:axe_mushroom")
+toolranks.add_tool("ethereal_bosses:sword_mushroom")
+toolranks.add_tool("ethereal_bosses:naturewhip")
+toolranks.add_tool("ethereal_bosses:naturerod")
+toolranks.add_tool("ethereal_bosses:sword_obsidian")
+toolranks.add_tool("ethereal_bosses:flaming_sword")
+end
 
+if minetest.get_modpath("xdecor") then
+
+local tooltypes = {
+	{ "axe", { "durable", "fast" }, "choppy" },
+	{ "pick", { "durable", "fast" }, "cracky" },
+	{ "shovel", { "durable", "fast" }, "crumbly" },
+	{ "sword", { "sharp" }, nil },
+}
+
+for t=1, #tooltypes do
+	local tooltype = tooltypes[t][1]
+	local enchants = tooltypes[t][2]
+	local dig_group = tooltypes[t][3]
+	xdecor.register_enchantable_tool("ethereal_bosses:"..tooltype.."_mushroom", {
+		enchants = enchants,
+		dig_group = dig_group,
+	})
+end
+
+
+xdecor.register_enchantable_tool("ethereal_bosses:naturewhip", {
+	enchants = { "sharp", },
+	dig_group = nil,
+})
+
+xdecor.register_enchantable_tool("ethereal_bosses:naturerod", {
+	enchants = { "sharp", },
+	dig_group = nil,
+})
+
+xdecor.register_enchantable_tool("ethereal_bosses:sword_obsidian", {
+	enchants = { "sharp", },
+	dig_group = nil,
+})
+
+xdecor.register_enchantable_tool("ethereal_bosses:flaming_sword", {
+	enchants = { "sharp", },
+	dig_group = nil,
+})
+
+
+end

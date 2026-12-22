@@ -27,7 +27,7 @@ mobs:register_mob("ethereal_bosses:fungs", {
 	sounds = {
 		--attack = "",
 		--death = "",
-		random = "monster1",
+		--random = "monster1",
 	},
 
 	pathfinding = 1,
@@ -41,7 +41,7 @@ mobs:register_mob("ethereal_bosses:fungs", {
 	order = "follow",--
 
 	drops = {
-		-- {name = "flowers:mushroom_brown", chance = 1, min = 1, max = 1},
+		{name = "flowers:mushroom_brown", chance = 1, min = 1, max = 1},
 --		{name = "", chance = 5, min = 1, max = 1},
 --		{name = "", chance = 3, min = 1, max = 1},
 	},
